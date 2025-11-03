@@ -15,12 +15,12 @@ build:
 
 # Make the version of miking compatible with TreePPL
 # Tag it with the commit sha used when building miking
-miking_dppl_base_commit=70fabcc
-remote = https://github.com/treeppl/miking-dppl.git
-miking_commit = 24505bd
+miking_dppl_base_commit=master
+remote = https://github.com/miking-lang/miking-dppl.git
+miking_commit = develop
 miking_image = ${miking_repo}:${miking_commit}
 
-treeppl_base:
+latest:
 	$(MAKE) build \
 		USERNAME=$(username) \
 		REPO=$(reponame) \
@@ -28,31 +28,3 @@ treeppl_base:
 		MIKING_IMAGE=$(miking_image) \
 		MIKING_DPPL_REVISION=$(miking_dppl_base_commit) \
 		REMOTE=$(remote)
-
-custom_drift_kernel_branch=custom-drift-kernels
-elegios_remote = https://github.com/elegios/miking-dppl.git
-drift_kernel_miking_tag = custom-drift-kernels
-drift_kernel_miking_image = ${miking_repo}:$(drift_kernel_miking_tag)
-
-custom_drift_kernels:
-	$(MAKE) build \
-		USERNAME=$(username) \
-		REPO=$(reponame) \
-		TAG=$(custom_drift_kernel_branch) \
-		MIKING_IMAGE=$(drift_kernel_miking_image) \
-		MIKING_DPPL_REVISION=$(custom_drift_kernel_branch) \
-		REMOTE=$(elegios_remote)
-
-mcmc_dist_branch=mcmc-dists
-erik_remote = https://github.com/ErikDanielsson/miking-dppl.git
-mcmc_dist_miking_tag = mcmc-dists
-mcmc_dist_miking_image = ${miking_repo}:$(mcmc_dist_miking_tag)
-
-mcmc_dists:
-	$(MAKE) build \
-		USERNAME=$(username) \
-		REPO=$(reponame) \
-		TAG=$(mcmc_dist_branch) \
-		MIKING_IMAGE=$(mcmc_dist_miking_image) \
-		MIKING_DPPL_REVISION=$(mcmc_dist_branch) \
-		REMOTE=$(erik_remote)

@@ -15,9 +15,9 @@ build:
 
 # Make the version of miking compatible with TreePPL
 # Tag it with the commit sha used when building miking
-miking_base_commit = 24505bd
+miking_base_commit = develop
 remote = https://github.com/miking-lang/miking.git
-treeppl_base:
+latest:
 	$(MAKE) build \
 		USERNAME=$(username) \
 		REPO=$(reponame) \
@@ -25,28 +25,3 @@ treeppl_base:
 		BASELINE_IMAGE=$(baseline_image) \
 		MIKING_REVISION=$(miking_base_commit) \
 		REMOTE=$(remote)
-
-# Compile miking from the in-progress branch of Viktor Palmkvist
-custom_drift_kernel_branch=in-progress
-custom_drift_kernel_tag=custom-drift-kernels
-elegios_remote=https://github.com/elegios/miking.git
-custom_drift_kernels:
-	$(MAKE) build \
-		USERNAME=$(username) \
-		REPO=$(reponame) \
-		TAG=$(custom_drift_kernel_tag) \
-		BASELINE_IMAGE=$(baseline_image) \
-		MIKING_REVISION=$(custom_drift_kernel_branch) \
-		REMOTE=$(elegios_remote)
-
-mcmc_dist_branch=mcmc-dists
-mcmc_dist_tag=mcmc-dists
-erik_remote=https://github.com/ErikDanielsson/miking.git
-mcmc_dist:
-	$(MAKE) build \
-		USERNAME=$(username) \
-		REPO=$(reponame) \
-		TAG=$(mcmc_dist_tag) \
-		BASELINE_IMAGE=$(baseline_image) \
-		MIKING_REVISION=$(mcmc_dist_branch) \
-		REMOTE=$(erik_remote)
